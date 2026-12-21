@@ -1,8 +1,10 @@
 /*
  * Choropleth map of India.
  *   State level:    one shape per state, coloured by the state average.
+ *                   Clicking a state opens its districts.
  *   District level: one shape per district. Shapes outside the selection stay
  *                   as soft grey context and the map zooms to the selection.
+ *                   After a click on a state, a button leads back to all states.
  * Every shape is always drawn, in the same order, so colours can fade and the
  * zoom can glide when the selection changes.
  */
@@ -33,7 +35,14 @@
       var shapes = [], outlines = [], labels = [], tips = {};
       var bb = null, missing = false, active = 0;
       function extend(b) { bb = bb ? [Math.min(bb[0], b[0]), Math.min(bb[1], b[1]), Math.max(bb[2], b[2]), Math.max(bb[3], b[3])] : b.slice(); }
-      function tip(item) { tips[item.id] = function () { return NFX.model.tipInfo(item, m, NFX.store.get()); }; return item.id; }
+      function tip(item, hint) {
+        tips[item.id] = function () {
+          var info = NFX.model.tipInfo(item, m, NFX.store.get());
+          if (hint) info.hint = hint;
+          return info;
+        };
+        return item.id;
+      }
 
       if (s.level === 'states') {
         var byState = {};
@@ -44,7 +53,7 @@
           if (item.value == null) missing = true;
           var fill = item.value == null ? miss : ramp[NFX.model.bin(item.value, m.breaks)];
           active++;
-          shapes.push({ d: st.d, fill: fill, tip: tip(item) });
+          shapes.push({ d: st.d, fill: fill, tip: tip(item, 'Click to see its districts'), drill: si, name: st.n });
           if (!NFX.config.noMapLabel[st.c]) labels.push({ x: st.x, y: st.y, t: st.c, fill: fill, size: 11 });
         });
         bb = [0, 0, D.W, D.H];
@@ -99,8 +108,13 @@
       var paths = vm.shapes.map(function (g) {
         return g.off
           ? '<path class="nfx-geo nfx-geo--off" d="' + g.d + '"/>'
-          : '<path class="nfx-geo" d="' + g.d + '" fill="' + g.fill + '" data-tip="' + g.tip + '"/>';
+          : '<path class="nfx-geo" d="' + g.d + '" fill="' + g.fill + '" data-tip="' + g.tip + '"' +
+            // A state opens its districts on click, or with Enter when reached by keyboard.
+            (g.drill != null ? ' data-action="drillState" data-arg="' + g.drill + '" tabindex="0" role="button" aria-label="' + esc(g.name) + ': show districts"' : '') + '/>';
       }).join('');
+      var back = ctx.s.level === 'districts' && ctx.s.drill
+        ? '<button type="button" class="nfx-btn-sm nfx-map__back" data-action="backToStates">' + NFX.icon('back', 16) + 'All states</button>'
+        : '';
       var outlines = vm.outlines.map(function (g) { return '<path class="nfx-map__outline" d="' + g.d + '"/>'; }).join('');
       var labels = vm.labelsRaw.map(function (l) {
         return '<div class="nfx-map__label" style="left:' + ((l.x - vb[0]) / vb[2] * 100).toFixed(2) + '%;top:' + ((l.y - vb[1]) / vb[3] * 100).toFixed(2) + '%;font-size:' + l.size + 'px;color:' + l.ink + '">' + esc(l.t) + '</div>';
@@ -111,6 +125,7 @@
             '<g>' + paths + '</g><g>' + outlines + '</g>' +
           '</svg>' +
           '<div class="nfx-map__labels' + (ctx.s.labels ? '' : ' is-off') + '" data-keep="style" aria-hidden="true">' + labels + '</div>' +
+          back +
         '</div></div>';
     },
 

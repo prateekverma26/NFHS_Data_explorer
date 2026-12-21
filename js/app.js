@@ -105,7 +105,7 @@
     },
     pickXIndicator: setArg('xind', { open: null }),
     pickView: setArg('view', { open: null, showAll: false }),
-    setLevel: setArg('level', { open: null, showAll: false }),
+    setLevel: setArg('level', { open: null, showAll: false, drill: null }),
     setRegMode: setArg('regMode', { showAll: false }),
     setReportKind: setArg('reportKind', { showAll: false }),
 
@@ -113,10 +113,19 @@
     toggleState: function (arg) {
       var si = +arg, cur = store.get().selStates;
       var next = cur.indexOf(si) >= 0 ? cur.filter(function (x) { return x !== si; }) : cur.concat([si]);
-      store.set({ selStates: next, selDists: [], distNone: false, showAll: false });
+      store.set({ selStates: next, selDists: [], distNone: false, showAll: false, drill: null });
     },
-    selectAllStates: function () { store.set({ selStates: NFX.data.D.states.map(function (_, i) { return i; }), selDists: [], distNone: false }); },
-    clearStates: set({ selStates: [], selDists: [], distNone: false }),
+    selectAllStates: function () { store.set({ selStates: NFX.data.D.states.map(function (_, i) { return i; }), selDists: [], distNone: false, drill: null }); },
+    clearStates: set({ selStates: [], selDists: [], distNone: false, drill: null }),
+    // A click on a state in the map: show that state's districts. "All states" on the map undoes it.
+    drillState: function (arg) {
+      var s = store.get();
+      store.set({ drill: { prev: s.selStates.slice() }, selStates: [+arg], selDists: [], distNone: false, level: 'districts', open: null, showAll: false });
+    },
+    backToStates: function () {
+      var d = store.get().drill;
+      store.set({ selStates: d ? d.prev : [], selDists: [], distNone: false, level: 'states', drill: null, showAll: false });
+    },
     toggleDistrict: function (arg) {
       var i = +arg, s = store.get(), m = NFX.model.build(s);
       var all = NFX.model.scopeDistricts(m);
@@ -204,9 +213,13 @@
       var el = e.target.closest('[data-change]');
       if (el) run(el.getAttribute('data-change'), el.getAttribute('data-arg'), el.type === 'checkbox' ? el.checked : el.value);
     });
-    // Escape or a click elsewhere closes an open menu.
+    // Escape or a click elsewhere closes an open menu. Enter or Space works a map shape like a click.
     root.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && store.get().open) store.set({ open: null });
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('path[data-action]')) {
+        e.preventDefault();
+        run(e.target.getAttribute('data-action'), e.target.getAttribute('data-arg'));
+      }
     });
     document.addEventListener('click', function (e) {
       if (!store.get().open) return;

@@ -6,6 +6,7 @@
     chevronDown: '<path d="M6 9l6 6 6-6"/>',
     caretDown: '<path d="M7 10l5 5 5-5z" fill="currentColor" stroke="none"/>',
     chevronRight: '<path d="M9 6l6 6-6 6"/>',
+    back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     arrowDown: '<path d="M12 5v14M6 13l6 6 6-6"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     map: '<path d="M9 4L3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/>',

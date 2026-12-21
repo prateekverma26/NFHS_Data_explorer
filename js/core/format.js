@@ -23,6 +23,11 @@
     diff: function (d) {
       return (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1) + ' pts';
     },
+    /** 1 -> "1st", 22 -> "22nd", 113 -> "113th" */
+    ordinal: function (n) {
+      var t = n % 100, u = n % 10;
+      return n + (t >= 11 && t <= 13 ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th');
+    },
     mean: function (values) {
       return values.reduce(function (a, b) { return a + b; }, 0) / values.length;
     },

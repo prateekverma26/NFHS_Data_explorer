@@ -157,27 +157,60 @@
 
     /**
      * What a tooltip says about one place. `it` is a state-like item (has n) or a district (has di).
-     * `mm` supplies nV (how many places are ranked), allAvg and natN. The Tooltips options decide the lines.
+     * `mm` supplies nV (how many places are ranked), allAvg and natN. The Tooltips options decide the lines
+     * and whether the comparison bars are drawn.
      */
     tipInfo: function (it, mm, s) {
       var fmt = function (x) { return NFX.format.value(x, s.decimals); };
-      var isDistrict = it.di != null, lines = [];
-      if (it.value == null) return { title: it.name, sub: isDistrict ? it.state : '', value: 'No data', lines: [] };
+      var isDistrict = it.di != null, parts = [];
+      if (it.value == null) return { title: it.name, sub: isDistrict ? it.state : '', value: 'No data', lines: [], bars: [] };
+      // "3rd highest of 36": says which end of the ranking is 1 without a footnote.
+      function place(rank, of) { return (rank === 1 ? 'Highest' : NFX.format.ordinal(rank) + ' highest') + ' of ' + of; }
       if (!isDistrict) {
-        if (s.tipCount) lines.push('Average of ' + it.n + (it.n === 1 ? ' district' : ' districts'));
-        if (s.tipRank && it.rank) lines.push('Rank ' + it.rank + ' of ' + mm.nV + ' (1 = highest)');
-        if (s.tipDiff) {
-          lines.push(NFX.format.diff(it.value - mm.allAvg) + ' vs all-district average');
-          if (it.n > 1) lines.push('District range ' + fmt(it.min) + ' – ' + fmt(it.max));
-        }
-      } else {
-        if (s.tipRank) {
-          if (it.rank) lines.push('Rank ' + it.rank + ' of ' + mm.nV + ' shown (1 = highest)');
-          if (it.nat) lines.push('All-India rank ' + it.nat + ' of ' + mm.natN);
-        }
-        if (s.tipDiff) lines.push(NFX.format.diff(it.value - mm.allAvg) + ' vs all-district average');
+        if (s.tipRank && it.rank) parts.push(place(it.rank, mm.nV));
+        if (s.tipCount) parts.push(it.n + (it.n === 1 ? ' district' : ' districts'));
+      } else if (s.tipRank) {
+        if (it.rank) parts.push(place(it.rank, mm.nV) + ' shown');
+        if (it.nat) parts.push(NFX.format.ordinal(it.nat) + ' of ' + mm.natN + ' in India');
       }
-      return { title: it.name, sub: isDistrict ? it.state : '', value: fmt(it.value), lines: lines };
+      var cmp = s.tipDiff ? NFX.model.tipBars(it, mm, s) : { bars: [], note: '' };
+      return { title: it.name, sub: isDistrict ? it.state : '', value: fmt(it.value), lines: parts.length ? [parts.join(' · ')] : [], bars: cmp.bars, barsNote: cmp.note };
+    },
+
+    /**
+     * The small comparison chart in a tooltip.
+     *   Bars:  India, the state (for a district) and the place itself, which is marked `on`.
+     *   Range: for a state, its lowest to highest district, with a dot at the state average.
+     * Everything starts at zero; the right edge is the next multiple of 10 above the largest value.
+     * Returns { bars: [{ label, text, pct, on } | { label, text, range: true, lo, hi, mid }], note }.
+     */
+    tipBars: function (it, mm, s) {
+      var data = NFX.data, D = data.D, v = data.indById[s.ind].v;
+      var isDistrict = it.di != null;
+      var si = it.si != null ? it.si : (isDistrict && it.di >= 0 ? D.dists[it.di].s : null);
+      // A whole state (or one map shape that stands for all of a state's districts) needs no separate state bar.
+      var wholeState = !isDistrict && (String(it.id).charAt(0) === 's' || (si != null && it.n >= data.byState[si].length));
+      var rows = [{ label: 'India', value: mm.allAvg }];
+      if (!wholeState && si != null) {
+        var vals = data.byState[si].map(function (i) { return v[i]; }).filter(function (x) { return x != null; });
+        if (vals.length) rows.push({ label: D.states[si].n, value: mean(vals) });
+      }
+      rows.push({ label: String(it.name).replace(/ \(\d+ districts\)$/, ''), value: it.value, on: true });
+      var hasRange = !isDistrict && it.n > 1 && it.min != null && it.max != null;
+      var largest = Math.max.apply(null, rows.map(function (r) { return r.value; }).concat(hasRange ? [it.max] : []));
+      var top = Math.max(10, Math.ceil(largest / 10) * 10);
+      function pct(x) { return Math.max(1, Math.round(x / top * 1000) / 10); }
+      var bars = rows.map(function (r) {
+        return { label: r.label, text: NFX.format.value(r.value, s.decimals), pct: pct(r.value), on: !!r.on };
+      });
+      if (hasRange) {
+        bars.push({
+          label: 'Districts', range: true, lo: pct(it.min), hi: pct(it.max), mid: pct(it.value),
+          text: NFX.format.value(it.min, s.decimals).replace('%', '') + '–' + NFX.format.value(it.max, s.decimals),
+          spoken: 'districts from ' + NFX.format.value(it.min, s.decimals) + ' to ' + NFX.format.value(it.max, s.decimals)
+        });
+      }
+      return { bars: bars, note: rows.length > 2 ? 'India and state: average of their districts' : 'India: average of all districts' };
     }
   };
 })(window.NFX = window.NFX || {});

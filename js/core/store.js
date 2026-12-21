@@ -15,6 +15,7 @@
     selStates: [],             // state indexes
     selDists: [],              // district indexes
     distNone: false,           // true after "Clear selection" in the district picker
+    drill: null,               // set after a click on a state in the map: { prev: the state filter before the click }
 
     // List charts
     sort: 'desc',              // 'desc' | 'asc' | 'az'

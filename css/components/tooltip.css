@@ -3,7 +3,7 @@
   position: absolute;
   z-index: 15;
   width: max-content;
-  max-width: 250px;
+  max-width: 292px;
   display: flex; flex-direction: column; gap: 2px;
   padding: 10px 12px;
   background: #FFFFFF;
@@ -20,3 +20,19 @@
 .nfx-tip__sub { font-size: 12px; color: var(--nfx-muted); }
 .nfx-tip__value { font-size: 22px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .nfx-tip__line { font-size: 12.5px; line-height: 1.45; color: var(--nfx-muted); }
+/*
+ * Comparison chart: India, the state, the place, and for a state the spread of its districts.
+ * One grid, so every row shares the same zero line and the same scale. The hovered place is blue.
+ */
+.nfx-tip__bars { width: 266px; max-width: 100%; display: grid; grid-template-columns: fit-content(118px) 1fr auto; align-items: center; column-gap: 8px; row-gap: 7px; margin: 6px 0 2px; padding-top: 9px; border-top: 1px solid var(--nfx-line); font-size: 12.5px; line-height: 1.2; color: var(--nfx-muted); }
+.nfx-tip__bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nfx-tip__bar-track { position: relative; display: block; height: 10px; box-shadow: -1px 0 0 var(--nfx-line-control); }
+.nfx-tip__fill { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: #8795AD; transform-origin: left center; animation: nfx-grow .35s ease-in-out both; }
+.nfx-tip__bar-track.is-on .nfx-tip__fill { background: var(--nfx-blue); }
+/* Lowest to highest district: a thin line with end caps, and a dot at the state average. */
+.nfx-tip__range { position: absolute; top: 2px; height: 6px; box-sizing: border-box; border-left: 2px solid #8795AD; border-right: 2px solid #8795AD; background: linear-gradient(#8795AD, #8795AD) center / 100% 2px no-repeat; animation: nfx-fade .35s ease-in-out both; }
+.nfx-tip__mid { position: absolute; top: 1px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--nfx-blue); box-shadow: 0 0 0 2px #FFFFFF; animation: nfx-fade .35s ease-in-out both; }
+.nfx-tip__bar-value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nfx-tip__bar-label.is-on, .nfx-tip__bar-value.is-on { color: var(--nfx-ink-strong); font-weight: 700; }
+.nfx-tip__note { font-size: 11.5px; line-height: 1.35; color: var(--nfx-muted); margin: 2px 0; }
+.nfx-tip__hint { margin-top: 4px; padding-top: 5px; border-top: 1px solid var(--nfx-line); font-size: 12px; font-weight: 600; color: var(--nfx-blue); }

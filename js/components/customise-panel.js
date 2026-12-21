@@ -44,7 +44,7 @@
       parts.push(section('Tooltips',
         (ctx.isS || kind === 'dots' ? check('Number of districts behind a state average', 'setTipCount', s.tipCount) : '') +
         check('Rank', 'setTipRank', s.tipRank) +
-        check('Difference from the all-district average and district range', 'setTipDiff', s.tipDiff)));
+        check('Comparison bars (India, state, district) and district range', 'setTipDiff', s.tipDiff)));
     }
     return parts.join(RULE);
   }

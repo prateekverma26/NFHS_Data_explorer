@@ -31,7 +31,7 @@ js/
   config/
     palettes.js             colour palettes, theme values, source line, byline
   model/
-    model.js                the rules: scope, averages, ranks, colour bands, tooltip text
+    model.js                the rules: scope, averages, ranks, colour bands, tooltip text and bars
   components/               one file per component (see the table below)
   export/
     csv.js                  Download the data
@@ -51,12 +51,12 @@ js/
 | District picker | `district-picker.js` | `picker.css` | Same, with chips; follows the selected states |
 | Chart card | `chart-card.js` | `chart-card.css` | Title, legend, chart, notes, source, byline |
 | Legend | `legend.js` | `legend.css` | Five colour bands and "No data" |
-| Map | `map-chart.js` | `map.css` | Choropleth with zoom to the selection |
+| Map | `map-chart.js` | `map.css` | Choropleth with zoom to the selection. Hover a state for its numbers; click it to see its districts; "All states" goes back |
 | Bars | `bar-chart.js` | `bar-chart.css` | Ranked bars with the all-district average line |
 | Dots | `dot-chart.js` | `dot-chart.css` | Spread within states |
 | Scatter | `scatter-chart.js` | `scatter-chart.css` | Correlation with optional trend line |
 | Table | `data-table.js` | `data-table.css` | Rank, place, value, inline bar |
-| Tooltip | `tooltip.js` | `tooltip.css` | Hover card for any chart mark |
+| Tooltip | `tooltip.js` | `tooltip.css` | Hover card for any chart mark, with comparison bars: India, state, district |
 | Customise panel | `customise-panel.js` | `customise-panel.css` | Refine, Layout, Publish tabs |
 | Icons | `icons.js` | – | Inline SVG icons |
 
