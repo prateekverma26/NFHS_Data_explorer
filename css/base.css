@@ -1,0 +1,111 @@
+/* Page shell and the controls shared by every component. */
+body {
+  margin: 0;
+  background: var(--nfx-page);
+  font-family: var(--nfx-font);
+  color: var(--nfx-ink);
+}
+
+.nfx {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--nfx-page);
+}
+.nfx button, .nfx input, .nfx select { font-family: inherit; }
+.nfx [hidden] { display: none !important; }
+.nfx button:focus-visible,
+.nfx input:focus-visible,
+.nfx select:focus-visible,
+.nfx summary:focus-visible { outline: 3px solid var(--nfx-line-accent); outline-offset: 2px; }
+
+/* Layout: sidebar | main (toolbar, then chart + customise panel). Wraps to one column on a phone. */
+.nfx-body { flex: 1; display: flex; flex-wrap: wrap; align-items: stretch; }
+.nfx-main {
+  flex: 999 1 600px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px clamp(14px, 2vw, 28px) 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.nfx-stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.nfx-stage__chart { position: relative; flex: 999 1 440px; min-width: 0; }
+
+.nfx-status { padding: 64px 24px; text-align: center; font-size: 16px; color: var(--nfx-muted); }
+
+/* Icons are inline SVG that take the text colour. */
+.nfx-icon { flex: none; display: block; }
+
+/* Segmented control (Ranking | Spread, Map | Bars | ..., States | Districts, Light | Dark). */
+.nfx-seg {
+  display: flex;
+  border: 1px solid var(--nfx-line-control);
+  border-radius: var(--nfx-radius);
+  overflow: hidden;
+  background: var(--nfx-surface);
+}
+.nfx-seg--wrap { flex-wrap: wrap; }
+.nfx-seg__btn {
+  min-height: 42px;
+  padding: 0 16px;
+  border: none;
+  border-right: 1px solid var(--nfx-line-control);
+  background: var(--nfx-surface);
+  color: var(--nfx-ink-strong);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nfx-seg__btn:last-child { border-right: none; }
+.nfx-seg__btn.is-on { background: var(--nfx-blue); color: #FFFFFF; }
+.nfx-seg--fill .nfx-seg__btn { flex: 1; }
+
+/* Small secondary button (Select all, Clear selection, Show all rows). */
+.nfx-btn-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--nfx-line-control);
+  border-radius: var(--nfx-radius-sm);
+  background: var(--nfx-surface);
+  color: var(--nfx-ink-strong);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nfx-btn-sm:hover { background: var(--nfx-tint); }
+
+/* Form controls */
+.nfx-input,
+.nfx-select {
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  border: 1px solid var(--nfx-line-control);
+  border-radius: var(--nfx-radius-sm);
+  background: var(--nfx-surface);
+  font-size: 14.5px;
+  color: var(--nfx-ink-strong);
+}
+.nfx-input { padding: 0 12px; }
+.nfx-select { padding: 0 10px; }
+.nfx-input:focus { border-color: var(--nfx-blue); }
+.nfx-field { display: block; }
+.nfx-field__label { display: block; font-size: 13px; font-weight: 600; color: var(--nfx-muted); margin-bottom: 6px; }
+
+.nfx-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 30px;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--nfx-ink);
+  cursor: pointer;
+}
+.nfx-check input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--nfx-blue); }
+
+.nfx-scroll { scrollbar-width: thin; scrollbar-color: #B9C6E2 transparent; }

@@ -1,0 +1,26 @@
+/* Ranked bars. Each bar's length and colour come from --f (0 to 1) and --c set on the element. */
+.nfx-bars__scroll { max-height: 660px; overflow-y: auto; padding-right: 4px; }
+.nfx-bars__plot {
+  position: relative;
+  padding-top: 24px;
+  --rank-w: 26px;
+  --gap: 10px;
+  --value-w: 62px;
+  --left: calc(var(--rank-w) + var(--gap) + var(--label-w) + var(--gap));
+}
+
+/* Grid lines, the all-district average line and its label sit behind the rows. */
+.nfx-bars__grid { position: absolute; top: 0; bottom: 22px; left: var(--left); right: 0; pointer-events: none; }
+.nfx-bars__gridline { position: absolute; top: 24px; bottom: 0; left: calc((100% - var(--value-w)) * var(--f)); width: 1px; background: var(--c-grid); }
+.nfx-bars__avg { position: absolute; top: 20px; bottom: 0; left: calc((100% - var(--value-w)) * var(--f)); border-left: 1.5px dashed var(--c-ink); }
+.nfx-bars__avg-label { position: absolute; top: 0; left: calc((100% - var(--value-w)) * var(--f)); transform: translateX(-50%); font-size: var(--fs-lab); font-weight: 600; white-space: nowrap; }
+
+.nfx-bars__row { position: relative; display: flex; align-items: center; gap: var(--gap); height: var(--row-h); }
+.nfx-bars__rank { flex: none; width: var(--rank-w); text-align: right; font-size: 11px; color: var(--c-sub); font-variant-numeric: tabular-nums; }
+.nfx-bars__label { flex: none; width: var(--label-w); text-align: right; font-size: var(--fs-lab); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nfx-bars__track { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+.nfx-bar { flex: none; height: 12px; width: calc((100% - var(--value-w)) * var(--f)); background: var(--c); border-radius: 0 4px 4px 0; box-shadow: inset 0 0 0 1px rgba(10, 26, 74, .16); }
+.nfx-bars__value { font-size: var(--fs-lab); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.nfx-bars__axis { position: sticky; bottom: 0; height: 22px; margin-left: var(--left); background: var(--c-bg); }
+.nfx-bars__tick { position: absolute; top: 5px; left: calc((100% - var(--value-w)) * var(--f)); transform: translateX(-50%); font-size: 11.5px; color: var(--c-sub); font-variant-numeric: tabular-nums; }

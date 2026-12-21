@@ -1,0 +1,48 @@
+/* The card that holds the title, legend, chart and notes. Its colours come from the theme variables in tokens.css. */
+.nfx-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 26px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--nfx-radius-xl);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  box-shadow: var(--nfx-shadow-card);
+}
+/* Order inside the card. The legend moves below the chart when the Legend position says so. */
+.nfx-card__head { order: 0; display: flex; flex-direction: column; gap: 6px; }
+.nfx-legend { order: 1; }
+.nfx-card[data-legend="below"] .nfx-legend { order: 3; }
+.nfx-chart, .nfx-card__empty { order: 2; }
+.nfx-card__notes { order: 4; }
+
+.nfx-card__title { margin: 0; font-size: var(--fs-title); line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.nfx-card__subtitle { margin: 0; font-size: var(--fs-sub); line-height: 1.45; color: var(--c-sub); }
+.nfx-card__empty { padding: 40px 12px; text-align: center; font-size: 15px; color: var(--c-sub); }
+
+.nfx-card__notes {
+  display: flex; flex-direction: column; gap: 8px;
+  border-top: 1px solid var(--c-grid);
+  padding-top: 14px;
+  font-size: 13px; line-height: 1.5;
+  color: var(--c-sub);
+}
+.nfx-card__note { text-wrap: pretty; }
+.nfx-card__source { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.nfx-card__get-data {
+  min-height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 13px; font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Shared by the list charts */
+.nfx-row { border-radius: 4px; }
+.nfx-row:hover { background: rgba(31, 71, 181, .07); }
+.nfx-chart__more { margin-top: 12px; }

@@ -1,0 +1,35 @@
+/* Dataset header: name, survey period, source, subject tags and the two download buttons. */
+.nfx-header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 24px clamp(18px, 3.4vw, 52px) 26px;
+  background: linear-gradient(90deg, #0A1A4A 0%, #12308A 45%, #1E44C8 100%);
+  color: #FFFFFF;
+}
+.nfx-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(30, 144, 214, 0), #1E90D6 30%, #128937 70%, rgba(18, 137, 55, 0));
+}
+.nfx-header__main { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.nfx-header__eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; color: #9CC0EE; }
+.nfx-header__title { margin: 0; font-size: clamp(24px, 2.7vw, 38px); line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.nfx-header__meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: #D5E2F8; }
+.nfx-header__side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.nfx-header__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.nfx-header__tag { background: #FFFFFF; color: var(--nfx-ink-strong); font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
+.nfx-header__downloads { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; }
+.nfx-header__download {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 999px;
+  background: #FFFFFF; color: var(--nfx-blue);
+  cursor: pointer;
+}
+.nfx-header__download:hover { box-shadow: 0 0 0 3px rgba(156, 192, 238, .6); }

@@ -1,0 +1,75 @@
+/* Design tokens. Change the look of the whole explorer from here. */
+:root {
+  /* Brand */
+  --nfx-navy: #0A1A4A;
+  --nfx-blue: #1F47B5;
+  --nfx-blue-dark: #16389A;
+  --nfx-sky: #1E90D6;
+  --nfx-green: #128937;
+
+  /* Surfaces */
+  --nfx-page: #FCF8EE;
+  --nfx-surface: #FFFFFF;
+  --nfx-tint: #F3F7FC;
+  --nfx-tint-strong: #EAF1FB;
+
+  /* Lines */
+  --nfx-line: #E3ECF8;
+  --nfx-line-strong: #D6E3F5;
+  --nfx-line-control: #C9D6EA;
+  --nfx-line-accent: #9CC0EE;
+
+  /* Text */
+  --nfx-ink: #171717;
+  --nfx-ink-strong: #0A1A4A;
+  --nfx-muted: #4A5468;
+
+  /* Type */
+  --nfx-font: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape */
+  --nfx-radius-sm: 8px;
+  --nfx-radius: 10px;
+  --nfx-radius-lg: 12px;
+  --nfx-radius-xl: 16px;
+
+  /* Elevation */
+  --nfx-shadow-card: 0 1px 2px rgba(10, 26, 74, .05), 0 10px 28px rgba(10, 26, 74, .07);
+  --nfx-shadow-pop: 0 18px 40px rgba(10, 26, 74, .18);
+  --nfx-shadow-tip: 0 12px 28px rgba(10, 26, 74, .2);
+
+  /* Motion */
+  --nfx-ease: ease-in-out;
+  --nfx-fast: .25s;
+  --nfx-slow: .55s;
+}
+
+/* Chart card theme. Light is the default; the Layout tab switches to dark. */
+.nfx-card {
+  --c-bg: #FFFFFF;
+  --c-ink: #0A1A4A;
+  --c-sub: #4A5468;
+  --c-grid: #E3EAF5;
+  --c-border: #E3ECF8;
+  --c-outline: #0A1A4A;
+  --c-soft: #F1F4F9;
+  --c-stroke: #FFFFFF;
+
+  /* Text size. Medium is the default. */
+  --fs-title: 22px;
+  --fs-sub: 14.5px;
+  --fs-lab: 12.5px;
+  --row-h: 24px;
+}
+.nfx-card[data-theme="dark"] {
+  --c-bg: #0E1A3C;
+  --c-ink: #F3F6FC;
+  --c-sub: #B9C6E2;
+  --c-grid: rgba(255, 255, 255, .16);
+  --c-border: #22305A;
+  --c-outline: #F3F6FC;
+  --c-soft: #1B2A55;
+  --c-stroke: #5A6A99;
+}
+.nfx-card[data-size="s"] { --fs-title: 19px; --fs-sub: 13px; --fs-lab: 11.5px; --row-h: 22px; }
+.nfx-card[data-size="l"] { --fs-title: 26px; --fs-sub: 16px; --fs-lab: 14px; --row-h: 28px; }

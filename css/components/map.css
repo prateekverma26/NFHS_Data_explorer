@@ -1,0 +1,15 @@
+/* Choropleth map. Shapes are SVG paths; labels are HTML laid over them. */
+.nfx-map { display: flex; justify-content: center; }
+.nfx-map__box { position: relative; }
+.nfx-map__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+
+.nfx-geo { stroke: var(--c-stroke); stroke-width: .7px; vector-effect: non-scaling-stroke; cursor: pointer; }
+.nfx-geo:hover { stroke: var(--c-outline); stroke-width: 2px; }
+/* Not in the current selection: kept as soft grey context around it. */
+.nfx-geo--off { fill: var(--c-soft); pointer-events: none; cursor: default; }
+.nfx-map[data-missing="white"] .nfx-geo { stroke: #B9C4D6; }
+.nfx-map__outline { fill: none; stroke: var(--c-outline); stroke-width: 1.1px; vector-effect: non-scaling-stroke; pointer-events: none; }
+
+.nfx-map__labels { position: absolute; inset: 0; pointer-events: none; }
+.nfx-map__labels.is-off { opacity: 0; }
+.nfx-map__label { position: absolute; transform: translate(-50%, -50%); font-weight: 700; line-height: 1; white-space: nowrap; }

@@ -1,0 +1,40 @@
+/* Row above the chart: geography pickers, view-specific controls, States | Districts, Customise chart. */
+.nfx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.nfx-toolbar__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.nfx-toolbar__slot { position: relative; }
+.nfx-toolbar__slot--wide { flex: 0 1 380px; min-width: 0; }
+
+/* Button that opens a picker (States, Districts, Compare with). */
+.nfx-pick {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-width: 190px; min-height: 48px;
+  box-sizing: border-box;
+  padding: 6px 10px 6px 14px;
+  border: 1.5px solid var(--nfx-blue);
+  border-radius: var(--nfx-radius);
+  background: var(--nfx-surface);
+  color: var(--nfx-blue);
+  text-align: left;
+  cursor: pointer;
+}
+.nfx-pick:hover { background: var(--nfx-tint); }
+.nfx-pick--block { width: 100%; }
+.nfx-pick__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.nfx-pick__title { font-size: 14.5px; font-weight: 700; color: var(--nfx-blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nfx-pick__sub { font-size: 12.5px; color: var(--nfx-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+
+.nfx-sort { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--nfx-muted); }
+.nfx-sort .nfx-select { width: auto; min-width: 150px; }
+
+.nfx-customise-btn {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--nfx-line-accent);
+  border-radius: var(--nfx-radius);
+  background: var(--nfx-surface);
+  color: var(--nfx-blue);
+  font-size: 14.5px; font-weight: 600; white-space: nowrap;
+  cursor: pointer;
+}
+.nfx-customise-btn.is-on { background: var(--nfx-tint-strong); border-color: var(--nfx-blue); }

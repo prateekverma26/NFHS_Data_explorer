@@ -1,0 +1,14 @@
+/* Colour key: five value bands with their break points, plus "No data". */
+.nfx-legend { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; }
+.nfx-legend__scale { flex: 1 1 300px; max-width: 520px; min-width: 0; }
+.nfx-legend__title { font-size: var(--fs-sub); margin-bottom: 6px; }
+.nfx-legend__bands { position: relative; display: flex; padding-bottom: 4px; }
+.nfx-legend__band { flex: 1; min-width: 0; }
+.nfx-legend__swatch { height: 12px; box-shadow: inset 0 0 0 1px rgba(10, 26, 74, .1); }
+.nfx-legend__break,
+.nfx-legend__max { margin-top: 5px; font-size: var(--fs-lab); line-height: 1.3; color: var(--c-sub); font-variant-numeric: tabular-nums; }
+.nfx-legend__break span { display: inline-block; }
+.nfx-legend__band + .nfx-legend__band .nfx-legend__break span { transform: translateX(-50%); }
+.nfx-legend__max { position: absolute; right: 0; top: 12px; }
+.nfx-legend__missing { display: flex; align-items: center; gap: 8px; padding-top: 22px; font-size: var(--fs-sub); }
+.nfx-legend__missing-swatch { width: 14px; height: 14px; box-shadow: inset 0 0 0 1px rgba(10, 26, 74, .25); }

@@ -1,0 +1,8 @@
+/* "Export as PDF" prints only the chart card, with every row of a long list. */
+@media print {
+  .nfx-noprint { display: none !important; }
+  .nfx, body { background: #FFFFFF !important; }
+  .nfx-main { padding: 0; }
+  .nfx-card { box-shadow: none; border: none; }
+  .nfx-scroll { max-height: none !important; overflow: visible !important; }
+}

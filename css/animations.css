@@ -1,0 +1,41 @@
+/* Motion. Everything eases in and out; nothing here is needed for the explorer to work. */
+@keyframes nfx-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes nfx-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nfx-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes nfx-dot-in { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes nfx-drop { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes nfx-slide { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+
+/* Entrances: play when a view, tab, menu or panel is added to the page. */
+.nfx-chart,
+.nfx-card__head { animation: nfx-rise .45s var(--nfx-ease) both; }
+.nfx-panel { animation: nfx-slide .35s var(--nfx-ease) both; }
+.nfx-panel__body { animation: nfx-fade .4s var(--nfx-ease) both; }
+.nfx-pop { transform-origin: top left; animation: nfx-drop .2s ease-out both; }
+.nfx-table tbody tr { animation: nfx-fade .4s var(--nfx-ease) both; }
+.nfx-bar { transform-origin: left center; animation: nfx-grow .6s var(--nfx-ease) both; }
+.nfx-dot,
+.nfx-point { animation: nfx-dot-in .45s var(--nfx-ease) both; }
+.nfx-scatter__trend { animation: nfx-fade .6s var(--nfx-ease) both; }
+
+/* Changes: colours, sizes and positions glide to their new values. */
+.nfx button { transition: background-color var(--nfx-fast) var(--nfx-ease), color var(--nfx-fast) var(--nfx-ease), border-color var(--nfx-fast) var(--nfx-ease), box-shadow var(--nfx-fast) var(--nfx-ease), opacity var(--nfx-fast) var(--nfx-ease); }
+.nfx-card { transition: background-color .4s var(--nfx-ease), color .4s var(--nfx-ease), border-color .4s var(--nfx-ease); }
+.nfx-card__title { transition: font-size .3s var(--nfx-ease); }
+.nfx-geo { transition: fill .5s var(--nfx-ease), stroke .3s var(--nfx-ease); }
+.nfx-legend__swatch { transition: background-color .45s var(--nfx-ease); }
+.nfx-bar { transition: width var(--nfx-slow) var(--nfx-ease), background-color .45s var(--nfx-ease); }
+.nfx-table__bar { transition: width var(--nfx-slow) var(--nfx-ease), background-color .45s var(--nfx-ease); }
+.nfx-dot { transition: left var(--nfx-slow) var(--nfx-ease), background-color .45s var(--nfx-ease); }
+.nfx-point { transition: left .6s var(--nfx-ease), bottom .6s var(--nfx-ease), background-color .45s var(--nfx-ease); }
+.nfx-glide { transition: left var(--nfx-slow) var(--nfx-ease), width var(--nfx-slow) var(--nfx-ease), bottom var(--nfx-slow) var(--nfx-ease); }
+.nfx-map__box { transition: aspect-ratio .65s var(--nfx-ease); }
+.nfx-map__labels { transition: opacity .35s var(--nfx-ease); }
+.nfx-row { transition: background-color .2s var(--nfx-ease); }
+.nfx-switch, .nfx-switch__knob { transition: background-color .15s, transform .15s; }
+.nfx-tip { transition: left .12s ease-out, top .12s ease-out, opacity .15s ease-out; }
+
+/* People who ask their device for less motion get every change at once. The map zoom checks this in js/components/map-chart.js. */
+@media (prefers-reduced-motion: reduce) {
+  .nfx *, .nfx *::before, .nfx *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

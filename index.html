@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFHS-5 Data Explorer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles: tokens first, then shared rules, then one file per component -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/sidebar.css">
+  <link rel="stylesheet" href="css/components/toolbar.css">
+  <link rel="stylesheet" href="css/components/picker.css">
+  <link rel="stylesheet" href="css/components/chart-card.css">
+  <link rel="stylesheet" href="css/components/legend.css">
+  <link rel="stylesheet" href="css/components/map.css">
+  <link rel="stylesheet" href="css/components/bar-chart.css">
+  <link rel="stylesheet" href="css/components/dot-chart.css">
+  <link rel="stylesheet" href="css/components/scatter-chart.css">
+  <link rel="stylesheet" href="css/components/data-table.css">
+  <link rel="stylesheet" href="css/components/tooltip.css">
+  <link rel="stylesheet" href="css/components/customise-panel.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+<div id="nfx" class="nfx">
+  <header id="nfx-header" class="nfx-header nfx-noprint"></header>
+
+  <div id="nfx-status" class="nfx-status">Loading survey data…</div>
+
+  <div id="nfx-body" class="nfx-body" hidden>
+    <aside id="nfx-sidebar" class="nfx-sidebar nfx-noprint" aria-label="Indicator and view"></aside>
+
+    <main class="nfx-main">
+      <div id="nfx-toolbar" class="nfx-toolbar nfx-noprint"></div>
+
+      <div class="nfx-stage">
+        <div id="nfx-chart-wrap" class="nfx-stage__chart">
+          <section id="nfx-chart" class="nfx-card" aria-label="Chart"></section>
+          <div id="nfx-tip" class="nfx-tip" role="status"></div>
+        </div>
+        <aside id="nfx-panel" class="nfx-panel nfx-noprint" aria-label="Customise chart"></aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Data: sets window.NFX_DATA -->
+<script src="data/nfhs5-data.js"></script>
+
+<!-- Core -->
+<script src="js/core/format.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/morph.js"></script>
+<script src="js/config/palettes.js"></script>
+<script src="js/model/model.js"></script>
+
+<!-- Components -->
+<script src="js/components/icons.js"></script>
+<script src="js/components/header.js"></script>
+<script src="js/components/indicator-list.js"></script>
+<script src="js/components/sidebar.js"></script>
+<script src="js/components/state-picker.js"></script>
+<script src="js/components/district-picker.js"></script>
+<script src="js/components/toolbar.js"></script>
+<script src="js/components/legend.js"></script>
+<script src="js/components/map-chart.js"></script>
+<script src="js/components/bar-chart.js"></script>
+<script src="js/components/dot-chart.js"></script>
+<script src="js/components/scatter-chart.js"></script>
+<script src="js/components/data-table.js"></script>
+<script src="js/components/chart-card.js"></script>
+<script src="js/components/tooltip.js"></script>
+<script src="js/components/customise-panel.js"></script>
+
+<!-- Export and share -->
+<script src="js/export/csv.js"></script>
+<script src="js/export/png.js"></script>
+<script src="js/export/share-link.js"></script>
+
+<!-- Start -->
+<script src="js/app.js"></script>
+</body>
+</html>
