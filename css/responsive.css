@@ -1,0 +1,82 @@
+/*
+ * Adaptive layout. Loaded after the component styles.
+ *
+ *   Phone / tablet (under 1280px wide): one column that scrolls; the map is never taller than the screen.
+ *   Large screens:  the explorer fills the window exactly. The chart card takes the height that is left
+ *                   and the chart inside it scales to fit, so nothing needs page scrolling. Lists and the
+ *                   customise panel scroll inside themselves.
+ *   Wide, not tall: title, legend and notes move beside the map, so the map gets the card's full height.
+ *                   From 1600px wide the other charts do the same; below that they keep their natural
+ *                   height and the card scrolls as one.
+ *   Short windows:  a slimmer header.
+ *
+ * The map box sizes itself with container units (map-chart.js writes
+ * width: min(100%, 100cqh x aspect)). Outside a size container, 100cqh is the height of the screen.
+ */
+@media screen and (min-width: 1280px) and (min-height: 620px) {
+  .nfx { height: 100vh; min-height: 0; overflow: hidden; }
+  .nfx-body { flex: 1 1 0; min-height: 0; flex-wrap: nowrap; }
+  .nfx-sidebar { flex: 0 0 280px; overflow-y: auto; }
+  .nfx-main { flex: 1 1 0; min-height: 0; }
+  .nfx-stage { flex: 1 1 0; min-height: 0; flex-wrap: nowrap; align-items: stretch; }
+  .nfx-stage__chart { display: flex; min-height: 0; }
+  .nfx-card { flex: 1 1 0; min-width: 0; min-height: 0; overflow: auto; }
+  .nfx-panel { flex: 0 1 360px; align-self: flex-start; max-height: 100%; overflow-y: auto; }
+
+  /* The chart takes whatever height the title, legend and notes leave. */
+  .nfx-card > .nfx-chart, .nfx-card > .nfx-card__empty { flex: 1 1 0; min-height: 220px; }
+  .nfx-card > .nfx-map { container-type: size; align-items: center; }
+  .nfx-map__box { max-width: 100% !important; }
+  .nfx-card > .nfx-bars, .nfx-card > .nfx-dots, .nfx-card > .nfx-chart[data-key="table"] { display: flex; flex-direction: column; }
+  .nfx-bars__scroll, .nfx-dots__scroll, .nfx-table-wrap { flex: 1 1 0; min-height: 0; max-height: none; }
+  .nfx-scatter__main { min-height: 0; }
+  .nfx-scatter__row { flex: 1 1 0; min-height: 0; }
+  .nfx-scatter__plot { aspect-ratio: auto; }
+}
+
+/* Wide but not tall (most laptops and monitors): title, legend and notes move beside the map,
+   so the map gets the full height of the card. */
+@media screen and (min-width: 1280px) and (min-height: 620px) and (max-height: 1040px) {
+  .nfx-card[data-kind="map"] {
+    display: grid;
+    grid-template-columns: minmax(250px, 26%) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .nfx-card[data-kind="map"] > .nfx-card__head { grid-column: 1; grid-row: 1; }
+  .nfx-card[data-kind="map"] > .nfx-legend { grid-column: 1; grid-row: 2; }
+  .nfx-card[data-kind="map"] > .nfx-card__notes { grid-column: 1; grid-row: 3; align-self: end; }
+  .nfx-card[data-kind="map"] .nfx-legend__missing { padding-top: 0; }
+  .nfx-card[data-kind="map"] > .nfx-chart,
+  .nfx-card[data-kind="map"] > .nfx-card__empty { grid-column: 2; grid-row: 1 / span 3; min-height: 0; }
+}
+/* The same two columns for the bars, dots, scatter and table when the window is wide enough for them. */
+@media screen and (min-width: 1600px) and (min-height: 620px) and (max-height: 1040px) {
+  .nfx-card {
+    display: grid;
+    grid-template-columns: minmax(250px, 26%) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .nfx-card > .nfx-card__head { grid-column: 1; grid-row: 1; }
+  .nfx-card > .nfx-legend { grid-column: 1; grid-row: 2; }
+  .nfx-card > .nfx-card__notes { grid-column: 1; grid-row: 3; align-self: end; }
+  .nfx-card .nfx-legend__missing { padding-top: 0; }
+  .nfx-card > .nfx-chart,
+  .nfx-card > .nfx-card__empty { grid-column: 2; grid-row: 1 / span 3; min-height: 0; }
+}
+/* Not wide enough for that: those four charts keep their natural height and the card scrolls as one,
+   which reads better than a short list inside a short card. */
+@media screen and (min-width: 1280px) and (max-width: 1599px) and (min-height: 620px) and (max-height: 1040px) {
+  .nfx-card:not([data-kind="map"]) > .nfx-chart { flex: none; min-height: 0; }
+  .nfx-card:not([data-kind="map"]) .nfx-bars__scroll,
+  .nfx-card:not([data-kind="map"]) .nfx-dots__scroll,
+  .nfx-card:not([data-kind="map"]) .nfx-table-wrap { flex: none; max-height: none; overflow: visible; }
+  .nfx-card:not([data-kind="map"]) .nfx-scatter__row { flex: none; }
+  .nfx-card:not([data-kind="map"]) .nfx-scatter__plot { aspect-ratio: 16 / 10; }
+}
+
+@media screen and (min-width: 1280px) and (max-height: 820px) {
+  .nfx-header { padding-top: 14px; padding-bottom: 14px; }
+  .nfx-header__title { font-size: 28px; }
+}

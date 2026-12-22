@@ -27,8 +27,13 @@
   /* Type */
   --nfx-font: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
+  /* Spacing: one inset for every surface, one for the cards and menus inside them, one for controls */
+  --nfx-space: 20px;        /* sidebar, page gutter, chart card, customise panel, and the gaps between them */
+  --nfx-space-inner: 16px;  /* menus and the cards inside a panel */
+  --nfx-space-field: 12px;  /* inside inputs and dropdowns; between a label group and the next */
+
   /* Shape */
-  --nfx-radius-sm: 8px;
+  --nfx-radius-sm: 10px;
   --nfx-radius: 10px;
   --nfx-radius-lg: 12px;
   --nfx-radius-xl: 16px;

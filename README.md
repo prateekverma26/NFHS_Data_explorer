@@ -20,6 +20,7 @@ css/
   tokens.css                colours, type, radii, shadows, chart theme (light / dark), text sizes
   base.css                  page layout and shared controls (segmented control, inputs, checkboxes)
   animations.css            every transition and entrance animation
+  responsive.css            adaptive layout: fills the window on large screens, scales the chart to fit
   print.css                 what "Export as PDF" prints
   components/               one file per component (same names as js/components)
 js/

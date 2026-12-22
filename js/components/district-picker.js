@@ -26,7 +26,7 @@
     render: function (ctx) {
       var s = ctx.s, D = ctx.D, m = ctx.m, sum = NFX.DistrictPicker.summary(ctx), open = s.open === 'dists';
       var html = '<button type="button" class="nfx-pick" data-action="toggleMenu" data-arg="dists" data-pop-trigger aria-haspopup="true" aria-expanded="' + open + '">' +
-        '<span class="nfx-pick__text"><span class="nfx-pick__title">' + esc(sum.title) + '</span><span class="nfx-pick__sub">' + esc(sum.sub) + '</span></span>' + NFX.icon('caretDown', 20) + '</button>';
+        '<span class="nfx-pick__text"><span class="nfx-pick__title">' + esc(sum.title) + '</span><span class="nfx-pick__sub">' + esc(sum.sub) + '</span></span>' + NFX.icon('chevronDown', 20) + '</button>';
       if (!open) return html;
 
       var all = NFX.model.scopeDistricts(m);

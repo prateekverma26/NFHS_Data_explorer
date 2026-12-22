@@ -19,7 +19,7 @@
     render: function (ctx) {
       var s = ctx.s, sum = NFX.StatePicker.summary(ctx), open = s.open === 'states';
       var html = '<button type="button" class="nfx-pick" data-action="toggleMenu" data-arg="states" data-pop-trigger aria-haspopup="true" aria-expanded="' + open + '">' +
-        '<span class="nfx-pick__text"><span class="nfx-pick__title">' + esc(sum.title) + '</span><span class="nfx-pick__sub">' + esc(sum.sub) + '</span></span>' + NFX.icon('caretDown', 20) + '</button>';
+        '<span class="nfx-pick__text"><span class="nfx-pick__title">' + esc(sum.title) + '</span><span class="nfx-pick__sub">' + esc(sum.sub) + '</span></span>' + NFX.icon('chevronDown', 20) + '</button>';
       if (!open) return html;
 
       var q = s.q.trim().toLowerCase();

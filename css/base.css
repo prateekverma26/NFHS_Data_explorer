@@ -25,12 +25,12 @@ body {
   flex: 999 1 600px;
   min-width: 0;
   box-sizing: border-box;
-  padding: 20px clamp(14px, 2vw, 28px) 32px;
+  padding: var(--nfx-space);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--nfx-space);
 }
-.nfx-stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.nfx-stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--nfx-space); }
 .nfx-stage__chart { position: relative; flex: 999 1 440px; min-width: 0; }
 
 .nfx-status { padding: 64px 24px; text-align: center; font-size: 16px; color: var(--nfx-muted); }
@@ -48,7 +48,7 @@ body {
 }
 .nfx-seg--wrap { flex-wrap: wrap; }
 .nfx-seg__btn {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 16px;
   border: none;
   border-right: 1px solid var(--nfx-line-control);
@@ -89,8 +89,18 @@ body {
   font-size: 14.5px;
   color: var(--nfx-ink-strong);
 }
-.nfx-input { padding: 0 12px; }
-.nfx-select { padding: 0 10px; }
+.nfx-input { padding: 0 var(--nfx-space-field); }
+/* Dropdowns draw their own arrow, 12px in from the right edge, instead of the browser's flush one. */
+.nfx-select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  padding: 0 40px 0 var(--nfx-space-field);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1A4A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--nfx-space-field) center;
+  background-size: 18px 18px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
 .nfx-input:focus { border-color: var(--nfx-blue); }
 .nfx-field { display: block; }
 .nfx-field__label { display: block; font-size: 13px; font-weight: 600; color: var(--nfx-muted); margin-bottom: 6px; }

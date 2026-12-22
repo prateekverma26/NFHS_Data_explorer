@@ -1,6 +1,6 @@
 /* Row above the chart: geography pickers, view-specific controls, States | Districts, Customise chart. */
-.nfx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
-.nfx-toolbar__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.nfx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.nfx-toolbar__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .nfx-toolbar__slot { position: relative; }
 .nfx-toolbar__slot--wide { flex: 0 1 380px; min-width: 0; }
 
@@ -9,7 +9,7 @@
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   min-width: 190px; min-height: 48px;
   box-sizing: border-box;
-  padding: 6px 10px 6px 14px;
+  padding: 6px 14px;
   border: 1.5px solid var(--nfx-blue);
   border-radius: var(--nfx-radius);
   background: var(--nfx-surface);
@@ -29,7 +29,7 @@
 .nfx-customise-btn {
   display: flex; align-items: center; gap: 8px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1.5px solid var(--nfx-line-accent);
   border-radius: var(--nfx-radius);
   background: var(--nfx-surface);

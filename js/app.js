@@ -66,6 +66,7 @@
     card.setAttribute('data-theme', s.theme);
     card.setAttribute('data-size', s.textSize);
     card.setAttribute('data-legend', s.legendPos);
+    card.setAttribute('data-kind', ctx.kind);   // css/responsive.css lays the map view out differently on wide screens
     if (paint('nfx-chart', NFX.ChartCard.render(ctx))) NFX.Tooltip.setRegistry(ctx.vm.tips);
     NFX.MapChart.afterRender(card);
 

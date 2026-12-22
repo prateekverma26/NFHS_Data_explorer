@@ -5,8 +5,8 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 24px 20px 28px;
+  gap: var(--nfx-space);
+  padding: var(--nfx-space);
   background: var(--nfx-tint);
   border-right: 1px solid var(--nfx-line);
 }
@@ -19,7 +19,7 @@
   box-sizing: border-box;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 64px;
-  padding: 12px 12px 12px 16px;
+  padding: 12px 14px;
   border: 1px solid var(--nfx-line-strong);
   border-radius: var(--nfx-radius-lg);
   background: var(--nfx-surface);
@@ -35,7 +35,7 @@
   box-sizing: border-box;
   display: flex; align-items: center; gap: 12px;
   min-height: 64px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--nfx-line);
   border-radius: var(--nfx-radius-lg);
   background: var(--nfx-surface);

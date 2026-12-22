@@ -95,7 +95,7 @@
       });
 
       return {
-        vb: vb, aspect: Math.round(f.aspect * 1000) + ' / 1000', maxW: maxW + 'px',
+        vb: vb, aspect: Math.round(f.aspect * 1000) + ' / 1000', ratio: Math.round(f.aspect * 1000) / 1000, maxW: maxW + 'px',
         shapes: shapes, outlines: outlines, labelsRaw: labelsRaw, missing: missing, tips: tips,
         softFill: theme.soft,
         stroke: s.missing === 'white' && s.theme !== 'dark' ? '#B9C4D6' : theme.stroke,
@@ -120,7 +120,7 @@
         return '<div class="nfx-map__label" style="left:' + ((l.x - vb[0]) / vb[2] * 100).toFixed(2) + '%;top:' + ((l.y - vb[1]) / vb[3] * 100).toFixed(2) + '%;font-size:' + l.size + 'px;color:' + l.ink + '">' + esc(l.t) + '</div>';
       }).join('');
       return '<div class="nfx-chart nfx-map" data-key="map" data-missing="' + (ctx.s.theme === 'dark' ? '' : ctx.s.missing) + '">' +
-        '<div class="nfx-map__box" style="width:min(100%,' + vm.maxW + ');aspect-ratio:' + vm.aspect + '">' +
+        '<div class="nfx-map__box" style="width:min(100%,calc(100cqh * ' + vm.ratio + '));max-width:' + vm.maxW + ';aspect-ratio:' + vm.aspect + '">' +
           '<svg class="nfx-map__svg" role="img" aria-label="' + esc(vm.aria) + '" data-vb="' + vb.join(' ') + '" data-keep="viewBox">' +
             '<g>' + paths + '</g><g>' + outlines + '</g>' +
           '</svg>' +

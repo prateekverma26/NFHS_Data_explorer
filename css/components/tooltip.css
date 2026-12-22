@@ -5,7 +5,7 @@
   width: max-content;
   max-width: 292px;
   display: flex; flex-direction: column; gap: 2px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: #FFFFFF;
   color: var(--nfx-ink-strong);
   border: 1px solid var(--nfx-line-strong);

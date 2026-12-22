@@ -5,7 +5,7 @@
   top: calc(100% + 6px);
   left: 0;
   box-sizing: border-box;
-  padding: 14px;
+  padding: var(--nfx-space-inner);
   background: var(--nfx-surface);
   border: 1px solid var(--nfx-line-strong);
   border-radius: var(--nfx-radius-lg);
@@ -22,14 +22,14 @@
 .nfx-pop__note { font-size: 12.5px; color: var(--nfx-muted); }
 .nfx-pop__hint { font-size: 12.5px; color: var(--nfx-muted); margin: 4px 0 10px; }
 .nfx-pop__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-.nfx-pop__empty { padding: 8px 6px; font-size: 14px; color: var(--nfx-muted); }
-.nfx-pop__more { padding: 8px 6px 0; font-size: 12.5px; color: var(--nfx-muted); }
+.nfx-pop__empty { padding: 8px; font-size: 14px; color: var(--nfx-muted); }
+.nfx-pop__more { padding: 8px 8px 0; font-size: 12.5px; color: var(--nfx-muted); }
 
 /* Tick lists (states, districts) */
 .nfx-ticks { max-height: 300px; overflow-y: auto; display: grid; gap: 0 12px; }
 .nfx-ticks--states { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
 .nfx-ticks--districts { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
-.nfx-ticks .nfx-check { padding: 5px 6px; border-radius: 6px; }
+.nfx-ticks .nfx-check { padding: 6px 8px; border-radius: 6px; }
 .nfx-ticks .nfx-check:hover { background: var(--nfx-tint); }
 .nfx-ticks__state { color: var(--nfx-muted); font-size: 12.5px; }
 
@@ -57,7 +57,7 @@
   width: 100%;
   box-sizing: border-box;
   min-height: 40px;
-  padding: 8px 10px;
+  padding: 8px;
   border: none;
   border-radius: var(--nfx-radius-sm);
   background: transparent;
